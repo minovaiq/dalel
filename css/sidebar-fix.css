@@ -1,0 +1,243 @@
+
+:root{--side:226px !important;}
+.sidebar,.glass-sidebar{
+width:226px!important;min-width:226px!important;max-width:226px!important;flex:0 0 226px!important;
+}
+.layout{grid-template-columns:minmax(0,1fr) 226px!important;}
+.content,.dashboard-content,.page-content{width:100%!important;min-width:0!important;}
+
+/* Sidebar full navigation fix */
+.sidebar.glass-sidebar{overflow-y:auto;max-height:100vh;padding-bottom:18px;}
+.sidebar.glass-sidebar a{display:flex!important;align-items:center;min-height:34px;}
+.sidebar.glass-sidebar::-webkit-scrollbar{width:6px;}
+.sidebar.glass-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:10px;}
+
+
+/* ===== Dalel Hawija brand + new sidebar page icons ===== */
+.sidebar .brand-logo{
+  min-height:50px!important;
+  height:auto!important;
+  padding:6px 8px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  overflow:hidden!important;
+}
+.sidebar .brand-logo::before{content:none!important;display:none!important;}
+.sidebar .brand-logo img{
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  border-radius:12px!important;
+  object-fit:cover!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.22)!important;
+  background:#fff!important;
+}
+.sidebar .brand-logo span{
+  display:block!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+}
+.sidebar a[href*="offers"]::before{content:'🏷️'!important;}
+.sidebar a[href*="news"]::before{content:'📰'!important;}
+.sidebar a[href*="government-departments"]::before{content:'🏛️'!important;}
+.sidebar a[href*="restaurants"]::before{content:'🍽️'!important;}
+.sidebar a[href*="cafes"]::before{content:'☕'!important;}
+.sidebar a[href*="shops"]::before{content:'🏪'!important;}
+.sidebar a[href*="hotels"]::before{content:'🏨'!important;}
+.sidebar a[href*="fuel-stations"]::before{content:'⛽'!important;}
+.sidebar a[href*="jobs"]::before{content:'💼'!important;}
+.sidebar a[href*="companies"]::before{content:'🏢'!important;}
+.sidebar a[href*="real-estate"]::before{content:'🏠'!important;}
+.sidebar a[href*="media-gallery"]::before{content:'🖼️'!important;}
+.sidebar a::before{
+  font-family:Arial, Tahoma, sans-serif!important;
+  line-height:1!important;
+}
+.login-brand{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  margin-bottom:14px!important;
+}
+.login-brand img{
+  width:86px!important;
+  height:86px!important;
+  border-radius:24px!important;
+  object-fit:cover!important;
+  box-shadow:0 16px 36px rgba(21,101,192,.28)!important;
+}
+.login-brand h1{
+  margin:0!important;
+  font-size:24px!important;
+  font-weight:900!important;
+}
+
+
+/* Sidebar default icons */
+.sidebar a{display:flex;align-items:center;gap:8px}.sidebar a::before{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.08);font-size:13px;flex:0 0 22px}.sidebar a[data-title="الرئيسية"]::before{content:"⌂"}.sidebar a[data-title="التخصصات"]::before{content:"✦"}.sidebar a[data-title="الأطباء"]::before{content:"⚕"}.sidebar a[data-title="الصيدليات"]::before{content:"✚"}.sidebar a[data-title="المدارس"]::before{content:"▣"}.sidebar a[data-title="المستشفيات"]::before{content:"▥"}.sidebar a[data-title="المختبرات"]::before{content:"⚗"}.sidebar a[data-title="العروض"]::before{content:"🏷"}.sidebar a[data-title="الأخبار"]::before{content:"📰"}.sidebar a[data-title="الدوائر الحكومية"]::before{content:"🏛"}.sidebar a[data-title="المطاعم"]::before{content:"🍽"}.sidebar a[data-title="الكافيهات"]::before{content:"☕"}.sidebar a[data-title="المتاجر"]::before{content:"🛒"}.sidebar a[data-title="الفنادق"]::before{content:"🏨"}.sidebar a[data-title="محطات الوقود"]::before{content:"⛽"}.sidebar a[data-title="الوظائف"]::before{content:"💼"}.sidebar a[data-title="الشركات"]::before{content:"🏢"}.sidebar a[data-title="العقارات"]::before{content:"🏠"}.sidebar a[data-title="البنرات"]::before{content:"▤"}.sidebar a[data-title="الإشعارات"]::before{content:"🔔"}.sidebar a[data-title="طلبات الحذف"]::before{content:"🗑"}.sidebar a[data-title="الدعم الفني"]::before{content:"☏"}.sidebar a[data-title="إدارة الأدمن"]::before{content:"⚙"}.brand-logo img{width:38px;height:38px;object-fit:contain;border-radius:12px}.brand-logo{display:flex!important;align-items:center;gap:10px;justify-content:center}
+
+
+/* ===== Fix: Service Categories sidebar icon ===== */
+.sidebar a[data-title="إدارة الأقسام"]::before,
+.sidebar a[href*="service-categories"]::before{
+  content:'▦'!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+
+/* ===== Grouped Sidebar Compact Upgrade ===== */
+.sidebar.grouped-sidebar{
+  gap:5px!important;
+  padding:8px!important;
+  overflow-y:auto!important;
+}
+.sidebar.grouped-sidebar .side-group{
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:13px!important;
+  background:rgba(255,255,255,.035)!important;
+  overflow:hidden!important;
+}
+.sidebar.grouped-sidebar .side-group summary{
+  height:31px!important;
+  min-height:31px!important;
+  padding:0 9px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  cursor:pointer!important;
+  list-style:none!important;
+  color:#bfdbfe!important;
+  font-size:10.5px!important;
+  font-weight:900!important;
+  user-select:none!important;
+}
+.sidebar.grouped-sidebar .side-group summary::-webkit-details-marker{display:none!important;}
+.sidebar.grouped-sidebar .side-group summary::after{
+  content:'⌄'!important;
+  width:20px!important;
+  height:20px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:8px!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#fff!important;
+  font-size:11px!important;
+  transition:.15s ease!important;
+}
+.sidebar.grouped-sidebar .side-group[open] summary::after{
+  transform:rotate(180deg)!important;
+}
+.sidebar.grouped-sidebar .side-group-links{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+  padding:0 5px 6px!important;
+}
+.sidebar.grouped-sidebar a{
+  height:28px!important;
+  min-height:28px!important;
+  flex:0 0 28px!important;
+  padding:0 7px!important;
+  border-radius:10px!important;
+}
+.sidebar.grouped-sidebar a::before{
+  content:attr(data-icon)!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  font-size:11px!important;
+}
+.sidebar.grouped-sidebar a[href*="clinics"]::before{content:'🩺'!important;}
+.sidebar.grouped-sidebar .side-logout{
+  margin-top:4px!important;
+}
+.sidebar.grouped-sidebar .brand-logo{
+  margin-bottom:2px!important;
+}
+
+/* ===== HARD FIX: sidebar scroll + full general sections visibility ===== */
+html, body{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-y:auto!important;
+}
+.layout,
+.dashboard-layout{
+  min-height:100vh!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.sidebar.glass-sidebar,
+.sidebar.grouped-sidebar{
+  height:calc(100vh - 16px)!important;
+  max-height:calc(100vh - 16px)!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;
+  padding-bottom:72px!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+.sidebar.grouped-sidebar::-webkit-scrollbar,
+.sidebar.glass-sidebar::-webkit-scrollbar{
+  width:8px!important;
+}
+.sidebar.grouped-sidebar::-webkit-scrollbar-track,
+.sidebar.glass-sidebar::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.05)!important;
+  border-radius:999px!important;
+}
+.sidebar.grouped-sidebar::-webkit-scrollbar-thumb,
+.sidebar.glass-sidebar::-webkit-scrollbar-thumb{
+  background:rgba(96,165,250,.55)!important;
+  border-radius:999px!important;
+}
+.sidebar.grouped-sidebar .side-group{
+  overflow:visible!important;
+  flex:0 0 auto!important;
+}
+.sidebar.grouped-sidebar .side-group-links{
+  overflow:visible!important;
+}
+.sidebar.grouped-sidebar .side-group-sections[open] .side-group-links{
+  max-height:270px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding-left:4px!important;
+}
+.sidebar.grouped-sidebar .side-group-sections[open] .side-group-links::-webkit-scrollbar{
+  width:6px!important;
+}
+.sidebar.grouped-sidebar .side-group-sections[open] .side-group-links::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.28)!important;
+  border-radius:999px!important;
+}
+.sidebar.grouped-sidebar a{
+  flex-shrink:0!important;
+}
+.side-logout{
+  flex:0 0 auto!important;
+  margin-bottom:24px!important;
+}
+@media(max-width:850px){
+  .sidebar.glass-sidebar,
+  .sidebar.grouped-sidebar{
+    height:auto!important;
+    max-height:70vh!important;
+    overflow-y:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+}

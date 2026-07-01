@@ -1,0 +1,144 @@
+
+/* Ultra compact add/edit entity modals */
+.entity-actions-bar{
+    display:flex; align-items:center; gap:8px; margin:6px 0 8px; min-height:34px;
+}
+.compact-add-btn,.entity-actions-bar button{
+    height:32px!important; padding:0 12px!important; border-radius:10px!important; font-size:12px!important; line-height:1!important;
+}
+.entity-modal,.lab-modal{
+    position:fixed; inset:0; z-index:99990; display:none; align-items:center; justify-content:center;
+    background:rgba(8,15,28,.66); backdrop-filter:blur(7px); padding:10px;
+}
+.entity-modal.show,.lab-modal.show{display:flex;}
+.entity-modal-box,.lab-modal-box{
+    width:min(920px,96vw)!important; max-height:92vh!important; background:#fff; border-radius:18px!important;
+    box-shadow:0 24px 70px rgba(0,0,0,.34); overflow:hidden; display:flex; flex-direction:column;
+    border:1px solid rgba(226,232,240,.9);
+}
+.entity-modal-head,.lab-modal-head{
+    height:42px!important; min-height:42px!important; padding:0 12px!important; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid #e8eef7; background:linear-gradient(180deg,#fff,#f8fbff);
+}
+.entity-modal-head strong,.lab-modal-head strong{font-size:14px!important;color:#0f172a;}
+.entity-modal-close,.lab-modal-head button{
+    width:30px!important; height:30px!important; border:0; border-radius:10px; background:#f1f5f9; cursor:pointer; font-size:18px; line-height:1;
+}
+.entity-modal-body,.lab-modal-body{overflow:auto; padding:8px!important;}
+.entity-form-panel,.entity-modal .form-panel{
+    margin:0!important; padding:0!important; background:transparent!important; box-shadow:none!important; border:0!important;
+}
+.entity-modal .form-grid,.lab-modal .form-grid,.lab-grid{
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px!important;
+}
+.entity-modal input,.entity-modal textarea,.entity-modal select,
+.lab-modal input,.lab-modal textarea,.lab-modal select{
+    height:34px!important; min-height:34px!important; padding:6px 9px!important; border-radius:10px!important; font-size:12px!important;
+}
+.entity-modal textarea,.lab-modal textarea{height:58px!important; min-height:58px!important; resize:vertical; grid-column:1/-1;}
+.entity-modal input[type="file"],.lab-modal input[type="file"]{padding:5px 8px!important;}
+.entity-modal .full-span,.lab-modal .full-span{grid-column:1/-1!important;}
+.entity-modal .map-actions,.lab-modal .map-actions{
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px!important; padding:6px!important; border-radius:12px; background:#f8fafc;
+}
+.entity-modal .map-btn,.lab-modal .map-btn{
+    height:30px!important; padding:0 9px!important; border-radius:9px!important; font-size:11px!important;
+}
+.entity-modal .map-status,.lab-modal .map-status{font-size:11px!important; padding:4px 8px!important; min-height:26px; display:flex; align-items:center;}
+.entity-modal .actions-row,.lab-modal-footer{
+    display:flex; gap:7px; align-items:center; justify-content:flex-start; margin-top:8px!important; padding:8px 0 0!important; border-top:1px solid #edf2f7;
+}
+.entity-modal .actions-row button,.lab-modal-footer button,.modal-primary-btn,.modal-secondary-btn{
+    height:34px!important; padding:0 14px!important; border-radius:10px!important; font-size:12px!important; min-width:96px;
+}
+.modal-secondary-btn{background:#64748b!important;}
+.modal-check,.lab-check,.services-grid label{
+    height:34px; padding:0 10px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;
+    display:flex; align-items:center; gap:7px; font-size:12px; color:#0f172a;
+}
+.modal-check input,.lab-check input,.services-grid input{height:auto!important;min-height:auto!important;}
+.form-section-title{font-size:12px!important; margin:7px 0 5px!important; color:#1565c0; font-weight:700;}
+.services-grid{display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px!important;}
+@media (max-width:900px){.entity-modal .form-grid,.lab-modal .form-grid,.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.entity-modal .form-grid,.lab-modal .form-grid,.lab-grid{grid-template-columns:1fr}.entity-modal-box,.lab-modal-box{max-height:96vh!important;width:98vw!important}.services-grid{grid-template-columns:1fr}}
+
+
+/* DARK MODAL OVERRIDE */
+.entity-modal-box,.lab-modal-box{
+ background:#0f172a!important;
+ border:1px solid rgba(255,255,255,.08)!important;
+ color:#f8fafc!important;
+}
+.entity-modal-head,.lab-modal-head{
+ background:#111c34!important;
+ border-bottom:1px solid rgba(255,255,255,.08)!important;
+}
+.entity-modal-head strong,.lab-modal-head strong{color:#fff!important;}
+.entity-modal-close,.lab-modal-head button{
+ background:#1e293b!important;color:#fff!important;
+}
+.entity-modal input,.entity-modal textarea,.entity-modal select,
+.lab-modal input,.lab-modal textarea,.lab-modal select{
+ background:#081120!important;
+ color:#fff!important;
+ border:1px solid rgba(255,255,255,.08)!important;
+}
+.entity-modal input::placeholder,.entity-modal textarea::placeholder,
+.lab-modal input::placeholder,.lab-modal textarea::placeholder{
+ color:#94a3b8!important;
+}
+.entity-modal .map-actions,.lab-modal .map-actions,
+.modal-check,.lab-check{
+ background:#111c34!important;
+ border-color:rgba(255,255,255,.08)!important;
+ color:#fff!important;
+}
+.entity-modal .actions-row,.lab-modal-footer{
+ border-top:1px solid rgba(255,255,255,.08)!important;
+}
+
+
+/* ===== New pages full admin upgrade ===== */
+.admin-toast-box{position:fixed;left:18px;bottom:18px;z-index:99999;display:flex;flex-direction:column;gap:8px}.admin-toast{min-width:220px;max-width:360px;background:#101827;color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.25);padding:10px 12px;border-radius:14px;font-size:12px;opacity:0;transform:translateY(10px);transition:.22s}.admin-toast.show{opacity:1;transform:translateY(0)}.admin-toast.success{border-color:rgba(16,185,129,.45)}.admin-toast.error{border-color:rgba(239,68,68,.55);background:#2a1014}.admin-file-input{width:100%;padding:8px;border:1px dashed rgba(148,163,184,.45);border-radius:14px;background:rgba(255,255,255,.04)}.image-preview-box{grid-column:1/-1;min-height:84px;border:1px dashed rgba(148,163,184,.5);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:rgba(15,23,42,.28);color:#94a3b8;font-size:12px;overflow:hidden}.image-preview-box.drag{border-color:#38bdf8;background:rgba(56,189,248,.12)}.image-preview-box.has-image{justify-content:flex-start;padding:8px}.image-preview-box img{width:92px;height:68px;object-fit:cover;border-radius:12px}.city-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0;color:#cbd5e1;font-size:12px}.city-pagination button{border:0;border-radius:10px;padding:7px 12px;background:rgba(255,255,255,.08);color:#e5e7eb;cursor:pointer}.city-pagination button:disabled{opacity:.4;cursor:not-allowed}.city-badge.ok{background:rgba(16,185,129,.15);color:#34d399}.city-badge.danger{background:rgba(239,68,68,.15);color:#f87171}.city-badge.muted,.muted-cell{color:#94a3b8}.table-actions .danger{background:rgba(239,68,68,.16)!important;color:#fecaca!important}.preview-img{width:44px;height:44px;object-fit:cover;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+
+
+/* ===== Checkbox compact fix for new pages modals ===== */
+.entity-modal input[type="checkbox"],
+.lab-modal input[type="checkbox"]{
+    width:15px!important;
+    height:15px!important;
+    min-width:15px!important;
+    min-height:15px!important;
+    max-width:15px!important;
+    max-height:15px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:4px!important;
+    flex:0 0 15px!important;
+    accent-color:#2563eb;
+}
+.entity-modal label.city-badge,
+.entity-modal label.modal-check,
+.entity-modal label.lab-check,
+.lab-modal label.city-badge,
+.lab-modal label.modal-check,
+.lab-modal label.lab-check{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    height:34px!important;
+    min-height:34px!important;
+    padding:0 10px!important;
+    border-radius:10px!important;
+    font-size:11px!important;
+    line-height:1.1!important;
+    white-space:nowrap!important;
+}
+.entity-modal .actions-row .secondary,
+.entity-modal .actions-row .modal-secondary-btn{
+    background:#64748b!important;
+    color:#fff!important;
+    border:0!important;
+    cursor:pointer!important;
+}

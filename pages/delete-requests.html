@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلبات حذف الحساب</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages/delete-requests.css">
+    <link rel="stylesheet" href="../css/ultra-xcompact.css">
+
+<link rel="stylesheet" href="../css/sidebar-fix.css">
+</head>
+<body class="dark-dashboard page-delete-requests">
+<div class="layout dashboard-layout">
+    <aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core">
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin" open>
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a class="active" data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+
+    <main class="content dashboard-content page-content">
+        <div class="dashboard-topbar page-topbar">
+            <div class="top-icons">
+                <div class="mini-avatar">MA</div>
+                <button type="button">🔔</button><button type="button">◐</button><button type="button">⛶</button>
+            </div>
+            <div class="smart-search"><span>⌕</span><input type="text" placeholder="بحث سريع..." oninput="window.__pageQuickSearch&&window.__pageQuickSearch(this.value)"><kbd>/</kbd></div>
+            <div class="title-chip"><span>▦</span><h1>طلبات حذف الحساب</h1></div>
+        </div>
+
+        <div class="form-panel">
+            <div class="form-grid">
+                <input type="text" id="deleteSearch" placeholder="بحث بالاسم أو البريد أو الهاتف" oninput="renderDeleteRequests()">
+                <select id="deleteStatusFilter" onchange="renderDeleteRequests()">
+                    <option value="all">كل الحالات</option>
+                    <option value="pending">قيد المراجعة</option>
+                    <option value="approved">تمت الموافقة</option>
+                    <option value="rejected">مرفوض</option>
+                </select>
+            </div>
+            <div class="actions-row">
+                <button onclick="loadDeleteRequests()">تحديث الطلبات</button>
+                <button onclick="clearDeleteAdminToken()" style="background:#777;">تغيير رمز الأدمن</button>
+            </div>
+            <p id="deleteRequestsMsg" style="margin-top:8px;color:#64748b;font-size:12px;font-weight:800;"></p>
+        </div>
+
+        <div class="table-wrap">
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>البريد</th>
+                        <th>الهاتف</th>
+                        <th>تاريخ الطلب</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="deleteRequestsTable"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script src="../js/delete-requests.js"></script>
+<script src="../js/ui-premium.js"></script>
+</body>
+</html>

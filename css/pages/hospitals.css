@@ -1,0 +1,2 @@
+/* صفحة إدارة: ضغط خاص بدون تغيير الدوال */
+.page-doctors .form-grid,.page-pharmacies .form-grid,.page-schools .form-grid,.page-hospitals .form-grid,.page-laboratories .form-grid,.page-specialties .form-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}

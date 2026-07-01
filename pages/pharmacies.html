@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إدارة الصيدليات</title>
+<link href="../css/style.css" rel="stylesheet"/>
+<link href="../css/pages/pharmacies.css" rel="stylesheet"/>
+<link href="../css/ultra-xcompact.css" rel="stylesheet"/>
+<link href="../css/weekly-schedule.css" rel="stylesheet"/>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="../css/entity-modal.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/sidebar-fix.css">
+</head>
+<body class="dark-dashboard page-pharmacies">
+<div class="layout dashboard-layout">
+<aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core" open>
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a class="active" data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin">
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+<main class="content dashboard-content page-content">
+<div class="dashboard-topbar page-topbar">
+<div class="top-icons">
+<div class="mini-avatar">MA</div>
+<button type="button">🔔</button><button type="button">◐</button><button type="button">⛶</button>
+</div>
+<div class="smart-search"><span>⌕</span><input oninput="window.__pageQuickSearch&amp;&amp;window.__pageQuickSearch(this.value)" placeholder="بحث سريع..." type="text"/><kbd>/</kbd></div>
+<div class="title-chip"><span>▦</span><h1>إدارة الصيدليات</h1></div>
+</div><div class="page-actions-bar entity-actions-bar"><button class="primary-add-btn compact-add-btn" onclick="resetPharmacyForm(); openEntityModal('إضافة صيدلية')" type="button">+ إضافة صيدلية</button><button onclick="loadPharmacies()" type="button">↻ تحديث</button></div>
+
+<div class="table-wrap">
+<table width="100%">
+<thead><tr><th>الصورة</th><th>الاسم</th><th>المدينة</th><th>الهاتف</th><th>الدوام</th><th>الموقع</th><th>الإجراءات</th></tr></thead>
+<tbody id="pharmaciesTable"></tbody>
+</table>
+</div>
+</main>
+</div>
+<div class="entity-modal" id="pharmacyEntityModal" onclick="handleEntityModalBackdrop(event)"><div class="entity-modal-box" onclick="event.stopPropagation()"><div class="entity-modal-head"><strong id="entityModalTitle">إضافة صيدلية</strong><button class="entity-modal-close" onclick="resetPharmacyForm(); closeEntityModal()" type="button">×</button></div><div class="entity-modal-body"><div class="form-panel entity-form-panel">
+<div class="form-grid">
+<input id="name" placeholder="اسم الصيدلية" type="text"/>
+<input id="city" placeholder="المدينة" type="text"/>
+<input id="address" placeholder="العنوان" type="text"/>
+<input id="phone" placeholder="رقم الهاتف" type="text"/>
+<div class="form-section-title full-span">أوقات العمل</div>
+<input id="workingDays" type="hidden"/>
+<input id="startTime" type="hidden"/>
+<input id="endTime" type="hidden"/>
+<input id="workingHours" type="hidden"/>
+<input id="workingSchedule" type="hidden"/>
+<div class="weekly-schedule-card full-span">
+  <div class="weekly-schedule-head">
+    <strong>📅 جدول الدوام الأسبوعي</strong>
+    <span>نفس ترتيب الأطباء: اختر الأيام وساعات الفتح والإغلاق</span>
+  </div>
+  <div class="weekly-schedule-grid" id="genericWeeklySchedule">
+    <div class="schedule-row" data-day="السبت"><label><input type="checkbox" class="schedule-enabled"> السبت</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الأحد"><label><input type="checkbox" class="schedule-enabled"> الأحد</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الاثنين"><label><input type="checkbox" class="schedule-enabled"> الاثنين</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الثلاثاء"><label><input type="checkbox" class="schedule-enabled"> الثلاثاء</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الأربعاء"><label><input type="checkbox" class="schedule-enabled"> الأربعاء</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الخميس"><label><input type="checkbox" class="schedule-enabled"> الخميس</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+<div class="schedule-row" data-day="الجمعة"><label><input type="checkbox" class="schedule-enabled"> الجمعة</label><input type="time" class="schedule-from" value="08:00"><input type="time" class="schedule-to" value="19:00"></div>
+  </div>
+</div>
+<input accept="image/*" id="pharmacyImage" type="file"/>
+<input id="latitude" placeholder="خط العرض Latitude" readonly="" step="any" type="number"/>
+<input id="longitude" placeholder="خط الطول Longitude" readonly="" step="any" type="number"/>
+<div class="map-actions full-span">
+<button class="map-btn modal-primary-btn" onclick="openMapPicker()" type="button">📍 تحديد من الخريطة</button>
+<button class="map-btn ghost modal-primary-btn" onclick="getCurrentBrowserLocation()" type="button">🎯 موقعي الحالي</button>
+<button class="map-btn danger modal-primary-btn" onclick="clearPickedLocation()" type="button">مسح الموقع</button>
+<div class="map-status" id="mapStatus">⚠️ الموقع غير محدد</div>
+</div>
+</div>
+<div class="actions-row"><button class="modal-primary-btn" onclick="addPharmacy()">إضافة صيدلية</button><button class="modal-secondary-btn" onclick="resetPharmacyForm(); closeEntityModal()" style="background:#777;">إلغاء</button></div>
+</div></div></div></div><div class="map-picker-modal" id="mapPickerModal" onclick="handleMapPickerBackdrop(event)">
+<div class="map-picker-box" onclick="event.stopPropagation()">
+<div class="map-picker-head">
+<div>
+<strong>تحديد الموقع على الخريطة</strong>
+<span>اضغط على الخريطة أو اسحب العلامة لتحديد المكان بدقة</span>
+</div>
+<button class="map-picker-close" onclick="closeMapPicker()" type="button">×</button>
+</div>
+<div class="map-picker-search">
+<input id="mapPickerSearch" placeholder="ابحث عن منطقة أو شارع..." type="text"/>
+<button onclick="searchMapPickerLocation()" type="button">بحث</button>
+<button class="ghost" onclick="centerMapPickerOnBrowserLocation()" type="button">موقعي الحالي</button>
+</div>
+<div id="mapPickerCanvas"></div>
+<div class="map-picker-footer">
+<div class="map-picker-coordinates">
+<label>خط العرض</label>
+<input id="mapPickerLat" placeholder="Latitude" readonly="" type="text"/>
+</div>
+<div class="map-picker-coordinates">
+<label>خط الطول</label>
+<input id="mapPickerLng" placeholder="Longitude" readonly="" type="text"/>
+</div>
+<button class="map-picker-save" onclick="saveMapPickerLocation()" type="button">حفظ الموقع</button>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script src="../js/sendNotification.js"></script>
+<script src="../js/map-picker.js"></script>
+<script src="../js/weekly-schedule.js"></script>
+<script src="../js/pharmacies.js"></script>
+<script src="../js/entity-modal.js"></script><script src="../js/ui-premium.js"></script>
+</body>
+</html>

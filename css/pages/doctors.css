@@ -1,0 +1,149 @@
+/* صفحة إدارة: ضغط خاص بدون تغيير الدوال */
+.page-doctors .form-grid,.page-pharmacies .form-grid,.page-schools .form-grid,.page-hospitals .form-grid,.page-laboratories .form-grid,.page-specialties .form-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+/* =====================================================
+   ترتيب فورم الأطباء بشكل احترافي ومضغوط
+   ===================================================== */
+
+body.page-doctors .form-grid{
+    display:grid!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    gap:6px!important;
+    align-items:start!important;
+}
+
+/* الحقول */
+body.page-doctors .form-grid input:not([type="file"]){
+    height:30px!important;
+}
+
+body.page-doctors .form-grid textarea{
+    grid-column:1 / span 3!important;
+    min-height:70px!important;
+    height:70px!important;
+}
+
+/* أزرار الخريطة */
+body.page-doctors .map-actions{
+    grid-column:span 3!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,1fr)!important;
+    gap:5px!important;
+    align-items:center!important;
+}
+
+body.page-doctors .map-actions .map-btn,
+body.page-doctors .map-status{
+    height:34px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+}
+
+/* رفع الصورة */
+body.page-doctors input[type="file"]{
+    grid-column:span 2!important;
+    height:34px!important;
+}
+
+/* طبيب مميز */
+body.page-doctors .form-grid label{
+    height:34px!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:6px!important;
+    padding:0 8px!important;
+    border:1px solid var(--line)!important;
+    border-radius:10px!important;
+}
+
+/* صف الأزرار */
+body.page-doctors .actions-row{
+    display:flex!important;
+    justify-content:flex-start!important;
+    gap:6px!important;
+    margin-top:8px!important;
+}
+
+/* =====================================================
+   Weekly doctor schedule - compact premium UI
+   ===================================================== */
+body.page-doctors .weekly-schedule-card{
+    grid-column:1 / -1!important;
+    background:linear-gradient(180deg,rgba(15,23,42,.96),rgba(17,28,52,.96))!important;
+    border:1px solid rgba(148,163,184,.16)!important;
+    border-radius:14px!important;
+    padding:8px!important;
+    box-shadow:0 10px 24px rgba(2,6,23,.20)!important;
+}
+body.page-doctors .weekly-schedule-head{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    margin-bottom:6px!important;
+}
+body.page-doctors .weekly-schedule-head strong{
+    color:#fff!important;
+    font-size:12px!important;
+    white-space:nowrap!important;
+}
+body.page-doctors .weekly-schedule-head span{
+    color:#94a3b8!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+}
+body.page-doctors .weekly-schedule-grid{
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    gap:5px!important;
+}
+body.page-doctors .schedule-row{
+    min-width:0!important;
+    background:rgba(8,17,32,.78)!important;
+    border:1px solid rgba(148,163,184,.14)!important;
+    border-radius:12px!important;
+    padding:6px!important;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:4px!important;
+}
+body.page-doctors .schedule-row label{
+    height:24px!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    color:#e2e8f0!important;
+    font-size:10.5px!important;
+    display:flex!important;
+    gap:4px!important;
+    align-items:center!important;
+}
+body.page-doctors .schedule-row input[type="checkbox"]{
+    width:13px!important;
+    height:13px!important;
+    accent-color:#42a5f5!important;
+}
+body.page-doctors .schedule-row input[type="time"]{
+    height:25px!important;
+    min-height:25px!important;
+    font-size:10.5px!important;
+    padding:0 4px!important;
+    border-radius:8px!important;
+    background:#081120!important;
+    color:#f8fafc!important;
+    border:1px solid rgba(148,163,184,.16)!important;
+}
+body.page-doctors .schedule-row:not(.active){
+    opacity:.55!important;
+}
+body.page-doctors .schedule-row:not(.active) input[type="time"]{
+    pointer-events:none!important;
+}
+@media(max-width:1200px){
+    body.page-doctors .weekly-schedule-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+}
+@media(max-width:760px){
+    body.page-doctors .weekly-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}

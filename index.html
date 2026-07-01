@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/dashboard.css">
+    <link rel="stylesheet" href="css/ultra-xcompact.css">
+
+<link rel="stylesheet" href="css/sidebar-fix.css">
+</head>
+<body class="dark-dashboard page-dashboard">
+<div class="layout dashboard-layout">
+
+    <aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main" open>
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a class="active" data-title="الرئيسية" data-icon="⌂" href="index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core">
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="pages/specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="pages/doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pages/pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="pages/schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="pages/hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="pages/laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="pages/clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="pages/service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="pages/offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="pages/news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="pages/banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="pages/notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="pages/government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="pages/restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="pages/cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="pages/shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="pages/hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="pages/fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="pages/companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="pages/jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="pages/real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin">
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="pages/delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="pages/support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="pages/admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="pages/developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='login.html')">تسجيل خروج</button>
+</aside>
+
+    <main class="content dashboard-content">
+        <div class="dashboard-topbar">
+            <div class="top-icons">
+                <div class="mini-avatar">MA</div>
+                <button>⌄</button><a href="pages/support.html" id="topSupportButton" class="top-support-btn" title="الدعم الفني">💬<span id="topSupportBadge" class="top-support-badge" style="display:none">0</span></a><button>◐</button><button>⛶</button>
+            </div>
+            <div class="smart-search"><span>⌕</span><input type="text" placeholder="بحث سريع..."><kbd>/</kbd></div>
+            <div class="title-chip"><span>▦</span><h1>لوحة التحكم</h1></div>
+        </div>
+
+        <section class="stats-strip" id="dashboardStatsStrip">
+            <div class="dash-stat blue"><div class="stat-icon">👥</div><div><p>مستخدمي التطبيق</p><h3 id="usersCount">0</h3><b></b></div></div>
+            <div class="dash-stat green"><div class="stat-icon">🟢</div><div><p>المستخدمون النشطون</p><h3 id="activeUsersCount">0</h3><b></b></div></div>
+            <div class="dash-stat orange"><div class="stat-icon">🔴</div><div><p>غير النشطين</p><h3 id="inactiveUsersCount">0</h3><b></b></div></div>
+        </section>
+
+        <section class="analytics-grid dashboard-clean-grid">
+            <div class="panel activity-panel dashboard-activity-wide">
+                <div class="panel-head"><h2>آخر الإضافات والتعديلات</h2><span>⚡</span></div>
+                <div id="activityList" class="activity-list"></div>
+            </div>
+        </section>
+
+        <section class="quick-panel panel">
+            <div class="panel-head"><h2>إجراءات سريعة</h2><span>⚡</span></div>
+            <div class="quick-grid">
+                <a href="pages/doctors.html" class="quick blue"><i>⚕</i><span>إضافة طبيب</span></a>
+                <a href="pages/specialties.html" class="quick violet"><i>✦</i><span>إضافة تخصص</span></a>
+                <a href="pages/pharmacies.html" class="quick green"><i>◈</i><span>إضافة صيدلية</span></a>
+                <a href="pages/schools.html" class="quick orange"><i>▣</i><span>إضافة مدرسة</span></a>
+                <a href="pages/hospitals.html" class="quick cyan"><i>✚</i><span>إضافة مستشفى</span></a>
+                <a href="pages/laboratories.html" class="quick purple"><i>⚗</i><span>إضافة مختبر</span></a>
+                <a href="pages/service-categories.html" class="quick blue"><i>▦</i><span>إدارة الأقسام</span></a>
+                <a href="pages/banners.html" class="quick green"><i>▤</i><span>إضافة بنر</span></a>
+                <a href="pages/notifications.html" class="quick violet"><i>✈</i><span>إرسال إشعار</span></a>
+                <a href="pages/support.html" class="quick blue"><i>☏</i><span>إدارة الدعم</span></a>
+            </div>
+        </section>
+
+        <footer class="dash-footer">2024 دليل الأطباء - جميع الحقوق محفوظة 🛡</footer>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="js/config.js"></script>
+<script src="js/support-global.js"></script>
+<script src="js/admin-auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/ui-premium.js"></script>
+</body>
+</html>

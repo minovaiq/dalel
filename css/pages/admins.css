@@ -1,0 +1,273 @@
+/* =====================================================
+   admins.css
+   صفحة إدارة الأدمن والصلاحيات فقط
+   ===================================================== */
+
+/* شبكة الصلاحيات */
+body.page-admins .permissions-grid{
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important;
+    gap:4px!important;
+    margin-top:6px!important;
+}
+
+/* عنصر الصلاحية */
+body.page-admins .permission-item,
+body.page-admins .permissions-grid label{
+
+    height:24px!important;
+    min-height:24px!important;
+
+    padding:2px 6px!important;
+
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+
+    flex-direction:row-reverse!important;
+
+    gap:5px!important;
+
+    border-radius:6px!important;
+
+    background:#08111f!important;
+    border:1px solid var(--line)!important;
+
+    color:#ffffff!important;
+
+    font-size:8px!important;
+    font-weight:700!important;
+
+    line-height:1!important;
+
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+
+    cursor:pointer;
+}
+
+/* مربع الصح */
+body.page-admins input[type="checkbox"]{
+
+    width:10px!important;
+    height:10px!important;
+
+    min-width:10px!important;
+    min-height:10px!important;
+
+    flex:0 0 10px!important;
+
+    margin:0!important;
+    padding:0!important;
+
+    accent-color:#2563eb!important;
+}
+
+/* عند التحديد */
+body.page-admins .permissions-grid label:has(input:checked){
+    background:rgba(37,99,235,.12)!important;
+    border-color:#2563eb!important;
+}
+
+/* حقل الدور */
+body.page-admins select{
+    height:28px!important;
+}
+
+/* حقل البريد */
+body.page-admins input{
+    height:28px!important;
+}
+
+/* شارة الدور */
+body.page-admins .role-pill,
+body.page-admins .status-pill{
+    min-height:20px!important;
+
+    padding:2px 8px!important;
+
+    border-radius:999px!important;
+
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+
+    font-size:9px!important;
+    font-weight:900!important;
+}
+
+body.page-admins .role-pill{
+    background:rgba(37,99,235,.18)!important;
+    color:#93c5fd!important;
+}
+
+body.page-admins .status-pill.ok{
+    background:rgba(34,197,94,.15)!important;
+    color:#86efac!important;
+}
+
+body.page-admins .status-pill.no{
+    background:rgba(239,68,68,.15)!important;
+    color:#fca5a5!important;
+}
+
+/* أزرار الصفحة */
+body.page-admins .btn,
+body.page-admins button{
+    height:28px!important;
+    min-height:28px!important;
+
+    padding:0 10px!important;
+
+    font-size:9px!important;
+
+    border-radius:8px!important;
+}
+
+/* جدول الأدمن */
+body.page-admins table th{
+    height:30px!important;
+    font-size:9px!important;
+}
+
+body.page-admins table td{
+    height:32px!important;
+    font-size:9px!important;
+}
+
+.permission-group-card{
+  border:1px solid rgba(148,163,184,.22);
+  background:rgba(15,23,42,.34);
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:8px;
+}
+.permission-group-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.permission-group-title{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  cursor:pointer;
+  font-size:13px;
+}
+.permission-group-head small{
+  color:#94a3b8;
+  font-weight:800;
+  font-size:11px;
+}
+.permission-group-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:6px;
+}
+
+/* =====================================================
+   FIX: Admin permissions text clipping
+   إصلاح قص النصوص داخل بطاقات الصلاحيات
+   ===================================================== */
+body.page-admins .permissions-grid,
+body.page-admins .permission-group-grid{
+    display:grid !important;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) !important;
+    gap:10px !important;
+    align-items:stretch !important;
+}
+
+body.page-admins .permission-group-card{
+    border:1px solid rgba(148,163,184,.22) !important;
+    background:rgba(15,23,42,.34) !important;
+    border-radius:16px !important;
+    padding:12px !important;
+    margin-bottom:10px !important;
+    overflow:visible !important;
+}
+
+body.page-admins .permission-group-title{
+    font-size:13px !important;
+    line-height:1.45 !important;
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+}
+
+body.page-admins .permission-item,
+body.page-admins .permissions-grid label,
+body.page-admins .permission-group-grid label{
+    height:auto !important;
+    min-height:38px !important;
+    max-height:none !important;
+
+    padding:8px 10px !important;
+    border-radius:10px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    flex-direction:row-reverse !important;
+    gap:8px !important;
+
+    background:#08111f !important;
+    border:1px solid rgba(148,163,184,.18) !important;
+    color:#e5e7eb !important;
+
+    font-size:12px !important;
+    font-weight:800 !important;
+    line-height:1.45 !important;
+
+    overflow:visible !important;
+    white-space:normal !important;
+    text-overflow:unset !important;
+    word-break:normal !important;
+    overflow-wrap:anywhere !important;
+}
+
+body.page-admins .permission-item span,
+body.page-admins .permissions-grid label span,
+body.page-admins .permission-group-grid label span{
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    display:block !important;
+
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+    line-height:1.45 !important;
+    word-break:normal !important;
+    overflow-wrap:anywhere !important;
+}
+
+body.page-admins .permissions-grid input[type="checkbox"],
+body.page-admins .permission-group-grid input[type="checkbox"],
+body.page-admins input[type="checkbox"]{
+    width:16px !important;
+    height:16px !important;
+    min-width:16px !important;
+    min-height:16px !important;
+    flex:0 0 16px !important;
+    margin:0 !important;
+    padding:0 !important;
+    accent-color:#2563eb !important;
+}
+
+body.page-admins .permission-group-head small{
+    font-size:11px !important;
+    line-height:1.35 !important;
+    white-space:normal !important;
+}
+
+body.page-admins .role-pill,
+body.page-admins .status-pill{
+    min-height:22px !important;
+    height:auto !important;
+    padding:3px 8px !important;
+    font-size:10px !important;
+    line-height:1.3 !important;
+    white-space:normal !important;
+}

@@ -1,0 +1,81 @@
+
+.city-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.city-admin-grid input,.city-admin-grid textarea,.city-admin-grid select{width:100%;min-height:38px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(15,23,42,.55);color:#fff;padding:8px 10px;outline:none}
+.city-admin-grid textarea{min-height:70px;resize:vertical}
+.city-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 8px;background:rgba(37,99,235,.14);color:#93c5fd;font-size:11px;font-weight:800}
+.table-actions button{border:0;border-radius:10px;padding:7px 10px;cursor:pointer;background:#dc2626;color:#fff;font-weight:800}
+.table-actions button.edit{background:#2563eb}
+.preview-img{width:44px;height:44px;object-fit:cover;border-radius:12px;background:#111827}
+.form-panel .actions-row button.secondary{background:#64748b!important}
+
+.city-status-inline{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  white-space:nowrap;
+}
+.city-badge.primary{
+  background:#e0f2fe;
+  color:#0369a1;
+  border:1px solid #bae6fd;
+}
+
+
+/* Weekly schedule - shared city admin pages */
+body .weekly-schedule-card{
+  grid-column:1/-1;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;
+  padding:10px;
+}
+body .weekly-schedule-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+body .weekly-schedule-head strong{font-size:13px;color:#fff;}
+body .weekly-schedule-head span{font-size:11px;color:rgba(255,255,255,.65);}
+body .weekly-schedule-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+body .schedule-row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:8px;
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+}
+body .schedule-row.active{
+  background:rgba(21,101,192,.20);
+  border-color:rgba(66,165,245,.55);
+}
+body .schedule-row label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:800;
+  color:#fff;
+}
+body .schedule-row input[type="time"]{
+  width:100%;
+  min-height:32px;
+  padding:4px 6px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  direction:ltr;
+  text-align:center;
+}
+@media(max-width:1200px){body .weekly-schedule-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:700px){body .weekly-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}

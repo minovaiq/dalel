@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Center</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages/developer-center.css">
+<link rel="stylesheet" href="../css/ultra-xcompact.css">
+<link rel="stylesheet" href="../css/sidebar-fix.css">
+</head>
+<body class="dark-dashboard page-dev-center">
+<div class="layout dashboard-layout">
+    <aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links"><a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a></div></details>
+<details class="side-group side-group-core">
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin" open>
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a class="active" data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+
+    <main class="content dashboard-content page-content">
+        <div class="dashboard-topbar page-topbar">
+            <div class="top-icons">
+                <div class="mini-avatar">DC</div>
+                <button type="button" onclick="loadDeveloperCenter()">↻</button><button type="button">◐</button><button type="button">⛶</button>
+            </div>
+            <div class="smart-search"><span>⌕</span><input id="devSearch" type="text" placeholder="بحث بالجداول..." oninput="filterDevTables(this.value)"><kbd>/</kbd></div>
+            <div class="title-chip"><span>💻</span><h1>Developer Center</h1></div>
+        </div>
+
+        <section class="dev-hero">
+          <div class="dev-hero-card">
+            <h2>مركز مراقبة دليل الحويجة</h2>
+            <p>متابعة قاعدة البيانات، صحة البيانات، الإشعارات، الطقس، الأذان، وأدوات المطور من مكان واحد.</p>
+            <div class="dev-score"><div id="devScoreRing" class="dev-score-ring" style="--score:0%">0%</div><div><b id="devHealthText">جاري الفحص...</b><p id="devHealthHint">يتم احتساب الصحة حسب مشاكل FCM والموقع والصور والتحديثات.</p></div></div>
+          </div>
+          <div class="dev-panel">
+            <div class="dev-panel-head"><div><h2>أدوات سريعة</h2><p>تشغيل آمن بدون حذف بيانات</p></div><span class="dev-badge">TOOLS</span></div>
+            <div class="dev-actions">
+              <button class="dev-btn primary" onclick="loadDeveloperCenter()">تحديث التقرير</button>
+              <button class="dev-btn green" onclick="runDevFunction('update-daily-prayer-times')">تحديث الأذان</button>
+              <button class="dev-btn" onclick="runDevFunction('generate-daily-weather')">تحديث الطقس</button>
+              <button class="dev-btn warn" onclick="runDevFunction('send-test-notifications')">اختبار الإشعارات</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dev-kpi-grid" id="devKpis"></section>
+
+        <section class="dev-grid">
+          <div class="dev-panel">
+            <div class="dev-panel-head"><div><h2>Health Check</h2><p>المشاكل التي تحتاج انتباه</p></div><span id="devProblemsBadge" class="dev-badge green">0 مشكلة</span></div>
+            <div id="devHealthList" class="dev-health-list"></div>
+          </div>
+
+          <div class="dev-panel">
+            <div class="dev-panel-head"><div><h2>آخر التحديثات</h2><p>الطقس، الأذان، الإشعارات</p></div><span class="dev-badge blue">LIVE</span></div>
+            <div id="devUpdates" class="dev-updates"></div>
+          </div>
+
+          <div class="dev-panel full">
+            <div class="dev-panel-head"><div><h2>Developer Tools</h2><p>اختبارات وتشغيل وظائف السيرفر</p></div><span class="dev-badge orange">SAFE</span></div>
+            <div class="dev-tools">
+              <button class="dev-tool" onclick="runDevFunction('send-test-notifications')">🔔 اختبار كل الإشعارات</button>
+              <button class="dev-tool" onclick="runDevFunction('send-notification',{title:'🔔 اختبار سريع',body:'تم إرسال إشعار تجريبي من Developer Center',type:'test',target_type:'test',target_id:''})">📢 إشعار سريع</button>
+              <button class="dev-tool" onclick="runDevFunction('generate-daily-weather')">🌤️ تحديث الطقس</button>
+              <button class="dev-tool" onclick="runDevFunction('update-daily-prayer-times')">🕌 تحديث الأذان</button>
+              <button class="dev-tool" onclick="runDevFunction('send-prayer-notification')">🕌 فحص إشعار الصلاة</button>
+              <button class="dev-tool" onclick="window.open('https://supabase.com/dashboard/project/wdehbwlxsrqynttbbsqj','_blank')">🧩 فتح Supabase</button>
+              <button class="dev-tool" onclick="copyDevReport()">📋 نسخ التقرير</button>
+              <button class="dev-tool" onclick="loadDeveloperCenter()">↻ إعادة الفحص</button>
+            </div>
+          </div>
+
+          <div class="dev-panel full">
+            <div class="dev-panel-head"><div><h2>Database Explorer</h2><p>الجداول حسب الحجم وعدد السجلات</p></div><span id="devTablesCount" class="dev-badge">0 جدول</span></div>
+            <div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>الجدول</th><th>عدد السجلات</th><th>الحجم</th><th>الاستخدام</th></tr></thead><tbody id="devTablesBody"></tbody></table></div>
+          </div>
+
+          <div class="dev-panel full">
+            <div class="dev-panel-head"><div><h2>Console</h2><p>نتائج الأدوات والاختبارات</p></div><span class="dev-badge">LOG</span></div>
+            <pre id="devConsole" class="dev-log">Developer Center جاهز...</pre>
+          </div>
+        </section>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script src="../js/developer-center.js"></script>
+<script src="../js/ui-premium.js"></script>
+</body>
+</html>

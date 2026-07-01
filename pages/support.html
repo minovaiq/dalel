@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة الدعم الفني</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages/support.css">
+<link rel="stylesheet" href="../css/ultra-xcompact.css">
+
+<link rel="stylesheet" href="../css/sidebar-fix.css">
+</head>
+<body class="dark-dashboard page-support">
+<div class="layout dashboard-layout">
+    <aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core">
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin" open>
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a class="active" data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+
+    <main class="content dashboard-content page-content support-page">
+        <div class="dashboard-topbar page-topbar">
+            <div class="top-icons">
+                <div class="mini-avatar">MA</div>
+                <button type="button" onclick="enableSupportSound(); this.textContent='🔔 مفعل'">🔔 صوت</button><button type="button" onclick="loadSupportPage()">↻</button><button type="button">◐</button><button type="button">⛶</button>
+            </div>
+            <div class="smart-search"><span>⌕</span><input id="supportSearch" type="text" placeholder="بحث باسم المستخدم أو الرسالة..." oninput="filterSupportConversations(this.value)"><kbd>/</kbd></div>
+            <div class="title-chip"><span>☏</span><h1>إدارة الدعم الفني</h1></div>
+        </div>
+
+        <section class="support-stats">
+            <div class="support-stat"><span>المحادثات</span><b id="supportConversationsCount">0</b></div>
+            <div class="support-stat orange"><span>بانتظار الرد</span><b id="supportWaitingCount">0</b></div>
+            <div class="support-stat blue"><span>تم الرد</span><b id="supportAnsweredCount">0</b></div>
+            <div class="support-stat red"><span>غير مقروء</span><b id="supportUnreadCount">0</b></div>
+        </section>
+
+        <section class="support-settings-card">
+            <div class="support-section-head">
+                <div><h2>إعدادات التواصل</h2><p>هذه الأرقام تظهر داخل تطبيق المستخدم في صفحة الدعم.</p></div>
+                <button type="button" onclick="saveSupportSettings()">حفظ الأرقام</button>
+            </div>
+            <div class="support-settings-grid">
+                <label>رقم الاتصال<input id="supportPhone" type="text" placeholder="+9647700000000"></label>
+                <label>رقم الواتساب<input id="supportWhatsapp" type="text" placeholder="9647700000000"></label>
+                <label>البريد الإلكتروني<input id="supportEmail" type="email" placeholder="support@daleldr.com"></label>
+            </div>
+            <div id="supportSettingsMsg" class="support-msg"></div>
+        </section>
+
+        <section class="support-chat-layout">
+            <aside class="support-conversations-panel">
+                <div class="support-panel-head">
+                    <h2>المحادثات</h2>
+                    <button type="button" onclick="loadSupportPage()">تحديث</button>
+                </div>
+                <div id="supportConversationsList" class="support-conversations-list">
+                    <div class="support-empty">جاري تحميل المحادثات...</div>
+                </div>
+            </aside>
+
+            <section class="support-thread-panel">
+                <div id="supportThreadHead" class="support-thread-head">
+                    <div><h2>اختر محادثة</h2><p>اضغط على أي مستخدم لعرض الرسائل والرد.</p></div>
+                </div>
+                <div id="supportMessagesList" class="support-messages-list">
+                    <div class="support-empty big">لا توجد محادثة محددة حالياً.</div>
+                </div>
+                <div class="support-reply-box">
+                    <textarea id="supportReplyInput" placeholder="اكتب رد الإدارة هنا..."></textarea>
+                    <button id="supportReplyBtn" type="button" onclick="sendSupportReply()" disabled>إرسال الرد</button>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script src="../js/support.js"></script>
+<script src="../js/ui-premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>الأخبار</title>
+<link href="../css/style.css" rel="stylesheet"/>
+<link href="../css/ultra-xcompact.css" rel="stylesheet"/>
+<link href="../css/sidebar-fix.css" rel="stylesheet"/>
+<link href="../css/pages/city-admin.css" rel="stylesheet"/>
+<link href="../css/entity-modal.css" rel="stylesheet"/></head>
+<body class="dark-dashboard page-news">
+<div class="layout dashboard-layout">
+<aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core">
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content" open>
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a class="active" data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin">
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+<main class="content dashboard-content page-content">
+<div class="dashboard-topbar page-topbar">
+<div class="top-icons"><div class="mini-avatar">MA</div><button type="button">🔔</button><button type="button">◐</button><button type="button">⛶</button></div>
+<div class="smart-search"><span>⌕</span><input oninput="window.__pageQuickSearch&amp;&amp;window.__pageQuickSearch(this.value)" placeholder="بحث سريع..." type="text"/><kbd>/</kbd></div>
+<div class="title-chip"><span>▦</span><h1>إدارة الأخبار</h1></div>
+</div><div class="page-actions-bar entity-actions-bar"><button class="primary-add-btn compact-add-btn" onclick="clearForm(); openCityEntityModal('إضافة الأخبار')" type="button">+ إضافة</button><button onclick="loadItems()" type="button">↻ تحديث</button></div>
+
+<div class="table-wrap">
+<table width="100%">
+<thead><tr><th>الصورة</th><th>الاسم/العنوان</th><th>معلومة</th><th>الحالة</th><th>إجراء</th></tr></thead>
+<tbody id="itemsTable"></tbody>
+</table>
+</div>
+</main>
+</div>
+<div class="entity-modal" id="cityEntityModal" onclick="handleCityEntityModalBackdrop(event)"><div class="entity-modal-box" onclick="event.stopPropagation()"><div class="entity-modal-head"><strong id="cityEntityModalTitle">إضافة الأخبار</strong><button class="entity-modal-close" onclick="clearForm(); closeCityEntityModal()" type="button">×</button></div><div class="entity-modal-body"><div class="form-panel">
+<div class="form-grid city-admin-grid">
+<input id="title" placeholder="عنوان الخبر" type="text"/>
+<textarea id="description" placeholder="الوصف"></textarea>
+<input id="category" placeholder="التصنيف" type="text"/>
+<input id="source" placeholder="المصدر" type="text"/>
+<label class="city-badge"><input id="is_featured" type="checkbox"/> مميز</label>
+<label class="city-badge"><input id="is_active" type="checkbox"/> نشط</label>
+<input accept="image/*" id="image" type="file"/>
+</div>
+<div class="actions-row"><button class="modal-primary-btn" id="saveBtn" onclick="saveItem()" type="button">إضافة</button><button class="modal-secondary-btn" onclick="clearForm(); closeCityEntityModal()" type="button">إلغاء</button></div>
+</div></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script>
+window.DALIL_PAGE_CONFIG = {
+    notificationType: 'news',
+    notificationName: 'خبر جديد',
+    table: 'news',
+    bucket: 'news',
+    title: 'الأخبار',
+    fields: [
+        {"name": "title", "type": "text"},
+        {"name": "description", "type": "textarea"},
+        {"name": "category", "type": "text"},
+        {"name": "source", "type": "text"},
+        {"name": "is_featured", "type": "checkbox"},
+        {"name": "is_active", "type": "checkbox"},
+        {"name": "image", "type": "file", "column": "image_url"}
+    ]
+};
+</script>
+<script src="../js/sendNotification.js"></script>
+<script src="../js/city-admin.js"></script>
+<script src="../js/entity-modal.js"></script>
+<script src="../js/ui-premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* notifications.css — خاصة بصفحة الإشعارات فقط */
+body.page-notifications .notification-card,
+body.page-notifications .notif-card{
+  min-height:58px;
+  padding:9px;
+  margin-bottom:6px;
+  border-radius:15px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);
+}

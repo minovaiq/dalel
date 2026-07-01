@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التخصصات</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages/specialties.css">
+<link rel="stylesheet" href="../css/ultra-xcompact.css">
+<link rel="stylesheet" href="../css/sidebar-fix.css">
+<style>
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 68px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-active {
+        color: #0f7a3b;
+        background: rgba(34, 197, 94, .12);
+        border: 1px solid rgba(34, 197, 94, .25);
+    }
+
+    .status-inactive {
+        color: #b42318;
+        background: rgba(239, 68, 68, .12);
+        border: 1px solid rgba(239, 68, 68, .25);
+    }
+
+    .pro-mini-btn.success-soft {
+        background: rgba(34, 197, 94, .14) !important;
+        color: #15803d !important;
+        border: 1px solid rgba(34, 197, 94, .25) !important;
+    }
+
+    .pro-mini-btn.danger-soft {
+        background: rgba(239, 68, 68, .14) !important;
+        color: #dc2626 !important;
+        border: 1px solid rgba(239, 68, 68, .25) !important;
+    }
+</style>
+</head>
+<body class="dark-dashboard page-specialties">
+<div class="layout dashboard-layout">
+    <aside class="sidebar glass-sidebar grouped-sidebar">
+<h2 class="brand-logo"><img src="../assets/logo.png" alt="دليل الحويجة"><span>دليل الحويجة</span></h2>
+<details class="side-group side-group-main">
+<summary>الرئيسية</summary>
+<div class="side-group-links">
+<a data-title="الرئيسية" data-icon="⌂" href="../index.html">الرئيسية</a>
+</div></details>
+<details class="side-group side-group-core" open>
+<summary>الخدمات الطبية والأساسية</summary>
+<div class="side-group-links">
+<a class="active" data-title="التخصصات" data-icon="✦" href="specialties.html">التخصصات</a>
+<a data-title="الأطباء" data-icon="⚕️" href="doctors.html">الأطباء</a>
+<a data-title="الصيدليات" data-icon="💊" href="pharmacies.html">الصيدليات</a>
+<a data-title="المدارس" data-icon="🏫" href="schools.html">المدارس</a>
+<a data-title="المستشفيات" data-icon="🏥" href="hospitals.html">المستشفيات</a>
+<a data-title="المختبرات" data-icon="⚗️" href="laboratories.html">المختبرات</a>
+<a data-title="العيادات" data-icon="🩺" href="clinics.html">العيادات</a>
+</div></details>
+<details class="side-group side-group-content">
+<summary>المحتوى والتسويق</summary>
+<div class="side-group-links">
+<a data-title="إدارة الأقسام" data-icon="▦" href="service-categories.html">إدارة الأقسام</a>
+<a data-title="العروض والخصومات" data-icon="🏷️" href="offers.html">العروض والخصومات</a>
+<a data-title="الأخبار" data-icon="📰" href="news.html">الأخبار</a>
+<a data-title="البنرات" data-icon="▤" href="banners.html">البنرات</a>
+<a data-title="الإشعارات" data-icon="🔔" href="notifications.html">الإشعارات</a>
+</div></details>
+<details class="side-group side-group-sections">
+<summary>الأقسام العامة</summary>
+<div class="side-group-links">
+<a data-title="الدوائر الحكومية" data-icon="🏛️" href="government-departments.html">الدوائر الحكومية</a>
+<a data-title="المطاعم" data-icon="🍽️" href="restaurants.html">المطاعم</a>
+<a data-title="الكافيهات" data-icon="☕" href="cafes.html">الكافيهات</a>
+<a data-title="المتاجر" data-icon="🏪" href="shops.html">المتاجر</a>
+<a data-title="الفنادق" data-icon="🏨" href="hotels.html">الفنادق</a>
+<a data-title="محطات الوقود" data-icon="⛽" href="fuel-stations.html">محطات الوقود</a>
+<a data-title="الشركات" data-icon="🏢" href="companies.html">الشركات</a>
+<a data-title="الوظائف" data-icon="💼" href="jobs.html">الوظائف</a>
+<a data-title="العقارات" data-icon="🏠" href="real-estate.html">العقارات</a>
+</div></details>
+<details class="side-group side-group-admin">
+<summary>الإدارة والدعم</summary>
+<div class="side-group-links">
+<a data-title="طلبات الحذف" data-icon="⌫" href="delete-requests.html">طلبات الحذف</a>
+<a data-title="الدعم الفني" data-icon="💬" href="support.html">الدعم الفني</a>
+<a data-title="إدارة الأدمن" data-icon="♛" data-admins-link="1" href="admins.html">إدارة الأدمن</a>
+<a data-title="Developer Center" data-icon="💻" href="developer-center.html">Developer Center</a>
+</div></details>
+<button class="side-logout" type="button" onclick="supabaseClient.auth.signOut().then(()=>location.href='../login.html')">تسجيل خروج</button>
+</aside>
+
+    <main class="content dashboard-content page-content">
+        <div class="dashboard-topbar page-topbar">
+            <div class="top-icons">
+                <div class="mini-avatar">MA</div>
+                <button type="button">🔔</button>
+                <button type="button">◐</button>
+                <button type="button">⛶</button>
+            </div>
+
+            <div class="smart-search">
+                <span>⌕</span>
+                <input type="text" placeholder="بحث سريع..." oninput="window.__pageQuickSearch&&window.__pageQuickSearch(this.value)">
+                <kbd>/</kbd>
+            </div>
+
+            <div class="title-chip"><span>▦</span><h1>التخصصات</h1></div>
+        </div>
+
+        <div class="form-panel">
+            <div class="form-grid">
+                <input type="text" id="specialtyName" placeholder="اسم التخصص">
+                <input type="file" id="specialtyIcon" accept="image/*">
+            </div>
+            <div class="actions-row">
+                <button onclick="addSpecialty()">إضافة</button>
+                <button onclick="resetSpecialtyForm()" style="background:#777;">إلغاء</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <th>الأيقونة</th>
+                        <th>الاسم</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="specialtiesTable"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/support-global.js"></script>
+<script src="../js/admin-auth.js"></script>
+<script src="../js/specialties.js"></script>
+<script src="../js/ui-premium.js"></script>
+</body>
+</html>
